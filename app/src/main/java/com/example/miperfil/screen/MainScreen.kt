@@ -33,6 +33,8 @@ import coil.request.ImageRequest
 import com.example.miperfil.R
 import com.example.miperfil.model.ItemPerfil
 import com.example.miperfil.viewmodel.ProfileViewModel
+import coil.request.CachePolicy
+import okhttp3.CacheControl
 
 val AzulOscuro = Color(0xFF1A237E)
 val AzulMedio  = Color(0xFF3949AB)
@@ -68,6 +70,8 @@ fun MainScreen(vm: ProfileViewModel = viewModel()) {
                         model = ImageRequest.Builder(LocalContext.current)
                             .data("https://lh3.googleusercontent.com/d/1lZxwXiB67OGelp0qUcAy7rg9FoV7VuLP")
                             .crossfade(true)
+                            .diskCachePolicy(CachePolicy.DISABLED)
+                            .memoryCachePolicy(CachePolicy.DISABLED)
                             .build(),
                         contentDescription = "Foto de perfil",
                         contentScale = ContentScale.Crop,
